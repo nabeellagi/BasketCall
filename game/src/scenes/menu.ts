@@ -1,3 +1,4 @@
+import { getAsset, SPRITES } from "../core/kaplay/assets";
 import { SCENES } from "../core/kaplay/scenes";
 import { getTime } from "../lib/getTime";
 import { playName } from "../lib/playName";
@@ -16,7 +17,7 @@ export const registerMenu: SceneRegister = (k) => {
         const H = k.height();
 
         k.add([
-            k.sprite("menu_bg_only", {
+            k.sprite(getAsset("menu_bg_only"), {
                 width   : W,
                 height  : H
             }),
@@ -31,7 +32,7 @@ export const registerMenu: SceneRegister = (k) => {
 
         // LEFT SIDE
         const left = k.add([
-            k.sprite("menu_bg_items", {
+            k.sprite(getAsset("menu_bg_items"), {
                 width   : W/2,
                 height  : H, 
                 quad: k.quad(0, 0, 0.5, 1)
@@ -49,7 +50,7 @@ export const registerMenu: SceneRegister = (k) => {
         );
         // RIGHT SIDE
         const right = k.add([
-            k.sprite("menu_bg_items", {
+            k.sprite(getAsset("menu_bg_items"), {
                 width: W / 2,
                 height: H,
                 quad: k.quad(0.5, 0, 0.5, 1)
@@ -74,12 +75,14 @@ export const registerMenu: SceneRegister = (k) => {
         // Decide which sprite to use
         const timeBackground = 
             currentTime === "afternoon"
-                ? "menu_bg_afternoon"
+                ? getAsset("menu_bg_afternoon")
                 : currentTime === "night" 
-                    ? "menu_bg_night"
+                    ? getAsset("menu_bg_night")
                     : null;
         
         let transitionBg: GameObj<SpriteComp> | null = null;
+        const bgTransitionDuration = timeBackground ? 1.2 : 0;
+
         // ADD BACKGROUND
         if(timeBackground) {
             transitionBg = k.add([
@@ -110,7 +113,22 @@ export const registerMenu: SceneRegister = (k) => {
         }
 
         // ================ MENU UI ===============
-        
+        // PANEL
+        const ui_panel = k.add([
+            k.sprite(getAsset("ui_panel")),
+            k.pos(W / 2, -H),
+            k.anchor("center"),
+            k.fixed()
+        ]);
+        const uiDelay: number = duration + bgTransitionDuration; // Calculate delay for UI panel animation
+        k.wait(uiDelay, () => {
+            k.tween(
+                ui_panel.pos,
+                k.vec2(W / 2, H / 2),
+                2,
+                (value) => ui_panel.pos = value,
+                k.easings.easeOutBack
+            )
+        });
     })
 }
-

@@ -16,6 +16,7 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
+    "animalese-web": "^0.1.0",
     "kaplay": "^3001.0.19"
   }
 }

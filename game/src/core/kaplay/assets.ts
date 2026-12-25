@@ -7,17 +7,18 @@ export const SPRITES = {
     menu_bg_afternoon: "/bg/menu_bg_afternoon.png",
     menu_bg_night: "/bg/menu_bg_night.png",
     ui_panel: "/bg/ui_panel.png",
+    logo : "/logo/logo.png"
 } as const;
 
 export const SOUNDS = {
-    click : "/sfc/click.wav",
+    click : "/sfx/click.wav",
 } as const;
 
 export const MUSICS = {
 
 } as const;
 
-type AssetName = 
+export type AssetName = 
     | keyof typeof SPRITES
     | keyof typeof SOUNDS
     | keyof typeof MUSICS;

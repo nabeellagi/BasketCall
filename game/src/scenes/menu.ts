@@ -1,5 +1,6 @@
 import { getAsset, SPRITES } from "../core/kaplay/assets";
 import { SCENES } from "../core/kaplay/scenes";
+import { clicker } from "../lib/clicker";
 import { getTime } from "../lib/getTime";
 import { playName } from "../lib/playName";
 import { type SceneRegister } from "../types";
@@ -10,6 +11,8 @@ import {
 
 export const registerMenu: SceneRegister = (k) => {
     k.scene(SCENES.MENU, () => {
+
+        clicker();
 
         // =========== BACKGROUND MENU =============
 
@@ -130,5 +133,13 @@ export const registerMenu: SceneRegister = (k) => {
                 k.easings.easeOutBack
             )
         });
+
+        // LOGO
+        const logo = k.add([
+            k.sprite(getAsset("logo")),
+            k.scale(25/100),
+            k.pos(W / 2, (H / 2) - 10),
+            k.anchor("center")
+        ])
     })
 }

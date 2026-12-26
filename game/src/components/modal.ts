@@ -1,4 +1,7 @@
 import type { CompList, GameObj, KAPLAYCtx, Vec2 } from "kaplay";
+import { getAsset } from "../core/kaplay/assets";
+
+const CANCEL_VOLUME = 1.2;
 
 export interface ModalOptions {
     width?: number;
@@ -144,6 +147,10 @@ export function createModal(k: KAPLAYCtx, options: ModalOptions = {}) {
         });
 
         x.onClick(() => {
+            k.play(getAsset("cancel"), {
+                volume: CANCEL_VOLUME,
+                detune: k.rand(-80, 80)
+            });
             if (isTop()) close();
         });
 
@@ -180,7 +187,13 @@ export function createModal(k: KAPLAYCtx, options: ModalOptions = {}) {
         if (state !== "open" || !isTop()) return;
 
         const outside = !panel.isHovering() && !closeObj?.isHovering();
-        if (closeOnOutsideClick && outside && k.isMousePressed("left")) close();
+        if (closeOnOutsideClick && outside && k.isMousePressed("left")) {
+            close();
+            k.play(getAsset("cancel"), {
+                volume: CANCEL_VOLUME,
+                detune: k.rand(-80, 80)
+            });
+        };
         if (closeOnEscape && k.isKeyPressed("escape")) close();
     });
 

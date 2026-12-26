@@ -5,7 +5,7 @@ import { isBlockedByModal } from "./modal";
 export type EnterEffect = "fade" | "flip" | "slide";
 
 export interface ButtonOptions {
-    text: string;
+    text: string | (() => string);   // a function = changeable label
     pos: Vec2;                  // resting position (also the slide target)
     onClick?: () => void;
     parent?: Pick<GameObj, "add">;   // e.g. modal.content
@@ -62,8 +62,18 @@ export function createButton(k: KAPLAYCtx, options: ButtonOptions) {
     const flips = enter.includes("flip");
     const fades = enter.includes("fade");
 
-    const size = k.formatText({ text, font, size: fontSize });
+    const getText = typeof text === "function" ? text : () => text;
+    let label = getText();
     const padding = strokeWidth + 10;
+
+    function hitbox() {
+        const size = k.formatText({ text: label, font, size: fontSize });
+        return new k.Rect(
+            k.vec2(0),
+            size.width + padding * 3,
+            size.height + padding * 3,
+        );
+    }
 
     // Animation state
     let elapsed = 0;
@@ -82,13 +92,7 @@ export function createButton(k: KAPLAYCtx, options: ButtonOptions) {
     const comps = [
         k.pos(slides ? startPos : pos),
         k.anchor("center"),
-        k.area({
-            shape: new k.Rect(
-                k.vec2(0),
-                size.width + padding * 2,
-                size.height + padding * 2,
-            ),
-        }),
+        k.area({ shape: hitbox() }),
         k.fixed(),
         "button",
     ] as const;
@@ -97,6 +101,12 @@ export function createButton(k: KAPLAYCtx, options: ButtonOptions) {
     button.onUpdate(() => {
         const dt = k.dt();
         elapsed += dt;
+
+        const nextLabel = getText();
+        if (nextLabel !== label) {
+            label = nextLabel;
+            button.area.shape = hitbox();
+        }
 
         const progress = k.clamp((elapsed - delay) / enterDuration, 0, 1);
         const started = elapsed >= delay;
@@ -142,7 +152,7 @@ export function createButton(k: KAPLAYCtx, options: ButtonOptions) {
         k.pushTranslate(k.vec2(0, offsetY));
         k.pushScale(k.vec2(scaleX, scaleY));
 
-        const base = { text, font, size: fontSize, anchor: "center" as const };
+        const base = { text: label, font, size: fontSize, anchor: "center" as const };
 
         if (strokeWidth > 0) {
             const steps = Math.max(12, Math.ceil(strokeWidth * 4));

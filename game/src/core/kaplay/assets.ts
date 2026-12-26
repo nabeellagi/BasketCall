@@ -13,6 +13,7 @@ export const SPRITES = {
 
 export const SOUNDS = {
     click : "/sfx/click.wav",
+    cancel : "/sfx/cancel.wav"
 } as const;
 
 export const MUSICS = {

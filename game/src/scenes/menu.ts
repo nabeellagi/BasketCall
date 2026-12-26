@@ -1,5 +1,6 @@
 import { createButton } from "../components/button";
 import { createModal } from "../components/modal";
+import { addCreditsPages, addGuidePages } from "../components/modalContent";
 import { getAsset, SPRITES } from "../core/kaplay/assets";
 import { SCENES } from "../core/kaplay/scenes";
 import { clicker } from "../lib/clicker";
@@ -259,6 +260,7 @@ export const registerMenu: SceneRegister = (k) => {
             k.anchor("center"),
             k.color("#ff6f1c"),
         ]);
+        addGuidePages(k, guideModal);
 
         // GUIDE BUTTON
         createButton(k, {
@@ -287,7 +289,9 @@ export const registerMenu: SceneRegister = (k) => {
             k.pos(0, -180),
             k.anchor("center"),
             k.color("#ff6f1c"),
-        ])
+        ]);
+        addCreditsPages(k, creditsModal);
+        
         // CREDITS BUTTON
         createButton(k, {
             text: "CREDITS",

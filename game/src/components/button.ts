@@ -1,26 +1,28 @@
-import type { Color, KAPLAYCtx, Vec2 } from "kaplay";
+import type { Color, GameObj, KAPLAYCtx, Vec2 } from "kaplay";
 import { getAsset } from "../core/kaplay/assets";
+import { isBlockedByModal } from "./modal";
 
 export type EnterEffect = "fade" | "flip" | "slide";
 
 export interface ButtonOptions {
     text: string;
-    pos: Vec2;
+    pos: Vec2;                  // resting position (also the slide target)
     onClick?: () => void;
+    parent?: Pick<GameObj, "add">;   // e.g. modal.content
 
     // Text style
-    fontSize?:      number;
-    textColor?:     string;        // hex, e.g. "#ffffff"
-    hoverColor?:    string;
-    strokeColor?:   string;
-    strokeWidth?:   number;       // 0 = no stroke
+    fontSize?: number;
+    textColor?: string;         // hex, e.g. "#ffffff"
+    hoverColor?: string;
+    strokeColor?: string;
+    strokeWidth?: number;       // 0 = no stroke
 
     // Behaviour
-    hoverScale?:    number;        // 1 = no grow
-    bounce?:        boolean;       // squash & bounce on click
-    float?:         boolean;       // idle floating
-    floatAmount?:   number;        // pixels up/down
-    floatSpeed?:    number;        // cycles per second
+    hoverScale?: number;        // 1 = no grow
+    bounce?: boolean;           // squash & bounce on click
+    float?: boolean;            // idle floating
+    floatAmount?: number;       // pixels up/down
+    floatSpeed?: number;        // cycles per second
 
     // Entrance (effects can be combined)
     enter?: EnterEffect[];
@@ -34,6 +36,7 @@ export function createButton(k: KAPLAYCtx, options: ButtonOptions) {
         text,
         pos,
         onClick,
+        parent,
         fontSize = 48,
         textColor = "#ffffff",
         hoverColor = "#ffe066",
@@ -62,13 +65,13 @@ export function createButton(k: KAPLAYCtx, options: ButtonOptions) {
     const size = k.formatText({ text, font, size: fontSize });
     const padding = strokeWidth + 10;
 
-     // Animation state
+    // Animation state
     let elapsed = 0;
-    let ready = false;
+    let ready = false;          // clickable only after the entrance
     let hovering = false;
-    let grow = 1;
+    let grow = 1;               // hover scale, eased
     let floatTime = 0;
-    let bounceTime = -1;
+    let bounceTime = -1;        // -1 = not bouncing
     let clickPending = false;
 
     let scaleX = 1;
@@ -76,7 +79,7 @@ export function createButton(k: KAPLAYCtx, options: ButtonOptions) {
     let offsetY = 0;
     let alpha = 0;
 
-    const button = k.add([
+    const comps = [
         k.pos(slides ? startPos : pos),
         k.anchor("center"),
         k.area({
@@ -88,13 +91,13 @@ export function createButton(k: KAPLAYCtx, options: ButtonOptions) {
         }),
         k.fixed(),
         "button",
-    ]);
+    ] as const;
+    const button = parent ? parent.add([...comps]) : k.add([...comps]);
 
     button.onUpdate(() => {
         const dt = k.dt();
         elapsed += dt;
 
-        // ENTRANCE
         const progress = k.clamp((elapsed - delay) / enterDuration, 0, 1);
         const started = elapsed >= delay;
         ready = enter.length > 0 ? progress >= 1 : started;
@@ -106,24 +109,21 @@ export function createButton(k: KAPLAYCtx, options: ButtonOptions) {
             button.pos = startPos.lerp(pos, k.easings.easeOutBack(progress));
         }
 
-        // HOVER
-        const isOver = ready && button.isHovering();
+        const isOver = ready && !isBlockedByModal(button) && button.isHovering();
         if (isOver !== hovering) {
             hovering = isOver;
             k.setCursor(isOver ? "pointer" : "default");
         }
         grow = k.lerp(grow, hovering ? hoverScale : 1, Math.min(1, dt * 15));
 
-        // IDLE FLOAT
         if (float && ready && !hovering) floatTime += dt;
         offsetY = Math.sin(floatTime * floatSpeed * Math.PI * 2) * floatAmount;
 
-        // CLICK BOUNCE
         let squash = 0;
         if (bounceTime >= 0) {
             bounceTime += dt;
             squash = -0.25 * Math.exp(-8 * bounceTime) * Math.cos(22 * bounceTime);
-            
+
             if (clickPending && bounceTime >= 0.25) {
                 clickPending = false;
                 onClick?.();
@@ -166,11 +166,11 @@ export function createButton(k: KAPLAYCtx, options: ButtonOptions) {
             opacity: alpha,
         });
 
-        k.popTransform();        
+        k.popTransform();
     });
 
     button.onClick(() => {
-        if (!ready || clickPending) return;
+        if (!ready || clickPending || isBlockedByModal(button)) return;
         if (!bounce) {
             onClick?.();
             return;

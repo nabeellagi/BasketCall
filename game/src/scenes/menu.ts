@@ -1,4 +1,5 @@
 import { createButton } from "../components/button";
+import { createModal } from "../components/modal";
 import { getAsset, SPRITES } from "../core/kaplay/assets";
 import { SCENES } from "../core/kaplay/scenes";
 import { clicker } from "../lib/clicker";
@@ -213,7 +214,7 @@ export const registerMenu: SceneRegister = (k) => {
             })
         })
 
-        // ========= BUTTONS =================
+        // ========= BUTTONS AND UIs =================
         const BUTTON_DELAY = LOGO_DELAY + LOGO_ENTER_DURATION;
 
         createButton(k, {
@@ -244,6 +245,22 @@ export const registerMenu: SceneRegister = (k) => {
             },
         });
 
+        // GUIDE MODAL
+        const guideModal = createModal(k, {
+            width: 800,
+            height: 600,
+            strokeColor : "#a04a18",
+            
+        });
+
+        guideModal.add([
+            k.text("HOW TO PLAY", { font: getAsset("zerocool"), size: 40 }),
+            k.pos(0, -130),
+            k.anchor("center"),
+            k.color("#ff6f1c"),
+        ]);
+
+        // GUIDE BUTTON
         createButton(k, {
             text: "GUIDE",
             pos: k.vec2(W / 2, H / 2 + 240),
@@ -254,7 +271,7 @@ export const registerMenu: SceneRegister = (k) => {
             startPos: k.vec2(W / 2, H + 100),
             delay: BUTTON_DELAY,
             onClick: () => {
-                k.debug.log("OPTIONS")
+                guideModal.open()
             },
         })
     })

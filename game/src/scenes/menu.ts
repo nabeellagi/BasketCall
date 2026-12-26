@@ -135,11 +135,81 @@ export const registerMenu: SceneRegister = (k) => {
         });
 
         // LOGO
-        const logo = k.add([
+
+        // logo anim config
+        const LOGO_SCALE: number = 0.25;
+        const LOGO_ENTER_DURATION: number = 0.9;
+        const LOGO_COLOR_DURATION: number = 0.8;
+
+        const LOGO_DELAY: number = uiDelay + 2
+
+        // Position
+
+        const LOGO_POSITION = {
+            start : k.vec2(
+                W / 2,
+                -H * 0.25
+            ),
+            target : k.vec2(
+                W / 2,
+                (H / 2) - 200
+            )
+        }
+
+        // BnW logo
+        const logoMono = k.add([
+            k.sprite(getAsset("logo_grayscale")),
+            k.scale(LOGO_SCALE),
+            k.pos(LOGO_POSITION.start),
+            k.anchor("center"),
+            k.opacity(1),
+            k.fixed()
+        ]);
+        // Colored Logo
+        const logoColor = k.add([
             k.sprite(getAsset("logo")),
-            k.scale(25/100),
-            k.pos(W / 2, (H / 2) - 10),
-            k.anchor("center")
-        ])
+            k.scale(LOGO_SCALE),
+            k.pos(LOGO_POSITION.start),
+            k.anchor("center"),
+            k.opacity(0),
+            k.fixed()
+        ]);
+
+        k.wait(LOGO_DELAY, () => {
+            // SLIDE DOWN
+            k.tween(
+                0,
+                1,
+                LOGO_ENTER_DURATION,
+                (progress) => {
+                    const position = k.vec2(
+                        LOGO_POSITION.start.x,
+                        k.lerp(
+                            LOGO_POSITION.start.y,
+                            LOGO_POSITION.target.y,
+                            progress
+                        )
+                    );
+
+                    logoMono.pos = position;
+                    logoColor.pos = position;
+                },
+                k.easings.easeOutCubic
+            );
+
+            // MONOCHROME --> COLOR TRANSITION
+            k.wait(LOGO_ENTER_DURATION - 0.2, () => {
+                k.tween(
+                    0,
+                    1,
+                    LOGO_COLOR_DURATION,
+                    (progress) => {
+                        logoMono.opacity = 1 - progress;
+                        logoColor.opacity = progress;
+                    },
+                    k.easings.easeInOutCubic
+                )
+            })
+        })
     })
 }

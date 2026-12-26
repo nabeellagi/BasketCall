@@ -1,5 +1,5 @@
 import { k } from ".";
-import { SOUNDS, SPRITES } from "./assets";
+import { FONTS, SOUNDS, SPRITES } from "./assets";
 
 const loadSprites = (): void => {
     Object.entries(SPRITES).forEach(([name, path]) => {
@@ -13,7 +13,14 @@ const loadSfx = (): void => {
     })
 }
 
+const loadFonts = (): void => {
+    Object.entries(FONTS).forEach(([name, path]) => {
+        k.loadFont(name, path);
+    })
+}
+
 export function preloadAll() : void{
     loadSprites();
     loadSfx();
+    loadFonts();
 }

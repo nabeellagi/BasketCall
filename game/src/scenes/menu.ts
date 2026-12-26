@@ -1,3 +1,4 @@
+import { createButton } from "../components/button";
 import { getAsset, SPRITES } from "../core/kaplay/assets";
 import { SCENES } from "../core/kaplay/scenes";
 import { clicker } from "../lib/clicker";
@@ -210,6 +211,51 @@ export const registerMenu: SceneRegister = (k) => {
                     k.easings.easeInOutCubic
                 )
             })
+        })
+
+        // ========= BUTTONS =================
+        const BUTTON_DELAY = LOGO_DELAY + LOGO_ENTER_DURATION;
+
+        createButton(k, {
+            text: "PLAY",
+            pos: k.vec2(W / 2, H / 2 + 10),
+            fontSize: 64,
+            strokeColor: "#ff6f1c",
+            strokeWidth: 5,
+            enter: ["flip"],
+            startPos: k.vec2(W / 2, H + 100),
+            delay: BUTTON_DELAY,
+            onClick: () => {
+                k.debug.log("PLAY")
+            },
+        });
+
+        createButton(k, {
+            text: "OPTIONS",
+            pos: k.vec2(W / 2, H / 2 + 120),
+            fontSize: 64,
+            strokeColor: "#ff6f1c",
+            strokeWidth: 5,
+            enter: ["flip"],
+            startPos: k.vec2(W / 2, H + 100),
+            delay: BUTTON_DELAY,
+            onClick: () => {
+                k.debug.log("OPTIONS")
+            },
+        });
+
+        createButton(k, {
+            text: "GUIDE",
+            pos: k.vec2(W / 2, H / 2 + 240),
+            fontSize: 64,
+            strokeColor: "#ff6f1c",
+            strokeWidth: 5,
+            enter: ["flip"],
+            startPos: k.vec2(W / 2, H + 100),
+            delay: BUTTON_DELAY,
+            onClick: () => {
+                k.debug.log("OPTIONS")
+            },
         })
     })
 }

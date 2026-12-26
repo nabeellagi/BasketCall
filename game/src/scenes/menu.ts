@@ -239,13 +239,13 @@ export const registerMenu: SceneRegister = (k) => {
             strokeWidth: 5,
             enter: ["flip"],
             startPos: k.vec2(W / 2, H + 100),
-            delay: BUTTON_DELAY,
+            delay: BUTTON_DELAY + 0.2,
             onClick: () => {
                 k.debug.log("OPTIONS")
             },
         });
 
-        // GUIDE MODAL
+        // ========== GUIDE SECTIONS ==========
         const guideModal = createModal(k, {
             width: 800,
             height: 600,
@@ -255,7 +255,7 @@ export const registerMenu: SceneRegister = (k) => {
 
         guideModal.add([
             k.text("HOW TO PLAY", { font: getAsset("zerocool"), size: 40 }),
-            k.pos(0, -130),
+            k.pos(0, -180),
             k.anchor("center"),
             k.color("#ff6f1c"),
         ]);
@@ -263,16 +263,44 @@ export const registerMenu: SceneRegister = (k) => {
         // GUIDE BUTTON
         createButton(k, {
             text: "GUIDE",
-            pos: k.vec2(W / 2, H / 2 + 240),
-            fontSize: 64,
+            pos: k.vec2(W / 2 - 150, H / 2 + 240),
+            fontSize: 60,
             strokeColor: "#ff6f1c",
             strokeWidth: 5,
             enter: ["flip"],
             startPos: k.vec2(W / 2, H + 100),
-            delay: BUTTON_DELAY,
+            delay: BUTTON_DELAY + 0.4,
             onClick: () => {
                 guideModal.open()
             },
+        });
+
+        // ========= CREDITS SECTIONS ==========
+        const creditsModal = createModal(k, {
+            width: 800,
+            height: 600,
+            strokeColor : "#a04a18",
+        });
+
+        creditsModal.add([
+            k.text("CREDITS", { font: getAsset("zerocool"), size: 40 }),
+            k.pos(0, -180),
+            k.anchor("center"),
+            k.color("#ff6f1c"),
+        ])
+        // CREDITS BUTTON
+        createButton(k, {
+            text: "CREDITS",
+            pos: k.vec2(W / 2 + 150, H / 2 + 240),
+            fontSize: 60,
+            strokeColor: "#ff6f1c",
+            strokeWidth: 5,
+            enter: ["flip"],
+            startPos: k.vec2(W / 2, H + 100),
+            delay: BUTTON_DELAY + 0.4,
+            onClick: () => {
+                creditsModal.open()
+            }
         })
     })
 }

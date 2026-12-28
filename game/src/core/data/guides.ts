@@ -1,3 +1,8 @@
+export type GuideItem = {
+    readonly title: string;
+    readonly body: string;
+}
+
 export const GUIDES = [
     {
         title : "What's the game about?",
@@ -11,4 +16,4 @@ export const GUIDES = [
         title : "There are minigames?",
         body : "blablablablablablablablabla"
     }
-]
+] as const satisfies readonly GuideItem[];

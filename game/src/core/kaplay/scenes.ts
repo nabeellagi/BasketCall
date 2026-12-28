@@ -1,4 +1,6 @@
 export const SCENES = {
     MENU : "menu",
-    GAME : "game"
+    BASKETCALL : "basketcall",
+    CATCATCHER : "catcatcher",
+    FLOATYBASKET : "floatybasket"
 } as const;

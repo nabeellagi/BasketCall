@@ -10,7 +10,7 @@ export function createPager(
     modal: Modal,
     total: number,
     drawPage: (page: GameObj<PosComp>, index: number) => void,
-    { arrowX = 340, counterY = 230 } = {},
+    { arrowX = 340, arrowY = 0, counterY = 230 } = {},
 ) {
     if (total === 0) return;
 
@@ -58,7 +58,7 @@ export function createPager(
             createButton(k, {
                 text,
                 onClick,
-                pos: k.vec2(x, 0),
+                pos: k.vec2(x, arrowY),
                 parent: modal.content,
                 fontSize: 72,
                 strokeColor: "#ff6f1c",

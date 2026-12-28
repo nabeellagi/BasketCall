@@ -1,3 +1,8 @@
+export type CreditItem = {
+    readonly assets: string;
+    readonly link: `https://${string}`;
+};
+
 export const CREDITS = [
     {
         assets  : "UI SFX",
@@ -11,4 +16,4 @@ export const CREDITS = [
         assets  : "Zero Cool Font",
         link    : "https://ggbot.itch.io/zero-cool-font"
     }
-]
+] as const satisfies readonly CreditItem[];

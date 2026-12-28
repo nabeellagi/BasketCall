@@ -1,6 +1,7 @@
 // name, path in each arr
 
 export const SPRITES = {
+    placeholder1 : "/placeholder1.png",
     menu_bg_only: "/bg/menu_bg_only.png",
     menu_bg_items: "/bg/menu_bg_items.png",
     menu_bg_morning: "/bg/menu_bg_morning.png",

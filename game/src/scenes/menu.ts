@@ -1,6 +1,6 @@
 import { createButton } from "../components/button";
 import { createModal } from "../components/modal";
-import { addCreditsPages, addGuidePages } from "../components/modalContent";
+import { addCreditsPages, addGamePages, addGuidePages } from "../components/modalContent";
 import { getAsset, SPRITES } from "../core/kaplay/assets";
 import { SCENES } from "../core/kaplay/scenes";
 import { clicker } from "../lib/clicker";
@@ -218,6 +218,14 @@ export const registerMenu: SceneRegister = (k) => {
         // ========= BUTTONS AND UIs =================
         const BUTTON_DELAY = LOGO_DELAY + LOGO_ENTER_DURATION;
 
+        // ========== GAME PICKER ==========
+        const gamesModal = createModal(k, {
+            width: 800,
+            height: 700,
+            strokeColor : "#a04a18",
+        });
+        addGamePages(k, gamesModal);
+
         createButton(k, {
             text: "PLAY",
             pos: k.vec2(W / 2, H / 2 + 10),
@@ -228,7 +236,7 @@ export const registerMenu: SceneRegister = (k) => {
             startPos: k.vec2(W / 2, H + 100),
             delay: BUTTON_DELAY,
             onClick: () => {
-                k.debug.log("PLAY")
+                gamesModal.open();
             },
         });
 
@@ -291,7 +299,7 @@ export const registerMenu: SceneRegister = (k) => {
             k.color("#ff6f1c"),
         ]);
         addCreditsPages(k, creditsModal);
-        
+
         // CREDITS BUTTON
         createButton(k, {
             text: "CREDITS",

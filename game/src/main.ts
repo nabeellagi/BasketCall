@@ -17,8 +17,8 @@ const ALL_SCENES: readonly SceneRegister[] = [
 ALL_SCENES.forEach((register) => register(k));
 
 // ===== INIT SCENE ====
-// k.go(SCENES.MENU);
-k.go(SCENES.CATCATCHER)
+k.go(SCENES.MENU);
+// k.go(SCENES.CATCATCHER)
 
 // ========== TITLE ANIMATION =========
 
